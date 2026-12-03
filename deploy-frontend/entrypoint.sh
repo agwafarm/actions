@@ -46,8 +46,11 @@ elif [ "$branch_name" = "fastlane" ]; then
    skip_live_deploy=true
 else
    s3_retainment=low
-   lower_case_github_actor=$(echo $GITHUB_TRIGGERING_ACTOR | tr '[:upper:]' '[:lower:]')
-   target_env="dev${lower_case_github_actor}"
+   target_env="${INPUT_ENVIRONMENT:-}"
+   if [ -z "$target_env" ]; then
+      echo "the environment input is required on dev branches (pass the output of agwafarm/actions/resolve-env)"
+      exit 1
+   fi
 fi
 echo s3 retainment $s3_retainment
 echo target env $target_env
