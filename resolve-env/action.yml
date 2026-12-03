@@ -1,5 +1,10 @@
 name: 'resolve-env'
 description: 'Resolve the deployment environment name'
+inputs:
+  actor:
+    description: "GitHub login the dev environment is named after"
+    required: false
+    default: ${{ github.actor }}
 outputs:
   environment:
     description: "Environment name which was resolved by the action"
@@ -24,8 +29,8 @@ runs:
           if [ "$branch_name" = "main" ] || [ "$branch_name" = "master" ]; then
               target_env=ci
           else
-             user_name=$(echo $GITHUB_ACTOR | sed -e 's/[^[:alnum:]]+/_/g')
-             user_name=$(echo $user_name | sed -e 's/\(.*\)/\L\1/')
+             # Single source of truth for dev env names: lowercase login, non-alphanumerics removed
+             user_name=$(echo "$ACTOR" | tr '[:upper:]' '[:lower:]' | tr -cd '[:alnum:]')
              echo user name $user_name
              target_env=dev$user_name
           fi
@@ -33,4 +38,6 @@ runs:
           echo ::set-output name=target_env::$target_env
 
       shell: bash
+      env:
+        ACTOR: ${{ inputs.actor }}
       id: resolver

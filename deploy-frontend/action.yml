@@ -6,6 +6,9 @@ inputs:
     description: "whether it is a hotfix version or not"
     required: false
     default: "false"
+  environment:
+    description: "Dev environment name, the output of agwafarm/actions/resolve-env. Required on dev branches"
+    required: false
 
 runs:
   using: 'docker'

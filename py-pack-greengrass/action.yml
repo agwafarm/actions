@@ -55,11 +55,8 @@ runs:
           s3_retainment=standard
           target_env=ci
         else
-          user_name=$(echo $GITHUB_ACTOR | sed -e 's/[^[:alnum:]]+/_/g')
-          user_name=$(echo $user_name | sed -e 's/\(.*\)/\L\1/')
-          echo user name $user_name
           s3_retainment=low
-          target_env="dev${user_name}"
+          target_env="${{ inputs.environment }}"
         fi
 
         s3_bucket=agwa-ci-assets
